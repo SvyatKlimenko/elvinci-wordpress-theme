@@ -1,24 +1,13 @@
 <?php
 /**
- * elvinci functions and definitions
- *
- * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ * Elvinci theme setup.
  *
  * @package elvinci
  */
 
+define('ELVINCI_VERSION', wp_get_theme()->get('Version') ?: '1.1.0');
 
-if (!defined('_S_VERSION')) {
-    // Replace the version number of the theme on each release.
-    define('_S_VERSION', '1.0.0');
-}
-
-
-if (!defined('_STARTER_THEME_URI')) {
-    define('_STARTER_THEME_URI', get_template_directory_uri());
-}
-
-if (!function_exists('starter_theme_setup')) :
+if (!function_exists('elvinci_setup')) :
     /**
      * Sets up theme defaults and registers support for various WordPress features.
      *
@@ -26,16 +15,9 @@ if (!function_exists('starter_theme_setup')) :
      * runs before the init hook. The init hook is too late for some features, such
      * as indicating support for post thumbnails.
      */
-    function starter_theme_setup()
+    function elvinci_setup()
     {
-        /*
-         * Make theme available for translation.
-         * Translations can be filed in the /languages/ directory.
-         * If you're building a theme based on elvinci, use a find and replace
-         * to change 'elvinci' to the name of your theme in all the template files.
-         */
-        // @TODO
-        // load_theme_textdomain( 'elvinci', get_template_directory() . '/languages' );
+        load_theme_textdomain('elvinci', get_template_directory() . '/languages');
 
         // Add default posts and comments RSS feed links to head.
         add_theme_support('automatic-feed-links');
@@ -83,42 +65,37 @@ if (!function_exists('starter_theme_setup')) :
 
     }
 endif;
-add_action('after_setup_theme', 'starter_theme_setup');
+add_action('after_setup_theme', 'elvinci_setup');
 
 /**
  * Enqueue scripts and styles.
  */
-function starter_theme_scripts()
+function elvinci_scripts()
 {
+    $uri = get_template_directory_uri();
 
-    wp_enqueue_style('fonts', get_stylesheet_directory_uri() . '/assets/fonts/stylesheet.css');
-    wp_enqueue_style('normalize', get_stylesheet_directory_uri() . '/assets/styles/normalize.css');
-    wp_enqueue_style('swiper-style', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.css', array(), _S_VERSION);
-    wp_enqueue_style('starter_theme-style', _STARTER_THEME_URI . '/assets/styles/styles.css', array(), _S_VERSION);
+    wp_enqueue_style('elvinci-fonts', $uri . '/assets/fonts/stylesheet.css', [], ELVINCI_VERSION);
+    wp_enqueue_style('elvinci-normalize', $uri . '/assets/styles/normalize.css', [], ELVINCI_VERSION);
+    wp_enqueue_style('swiper', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.css', [], '9.2.4');
+    wp_enqueue_style('elvinci-style', $uri . '/assets/styles/styles.css', ['elvinci-normalize', 'swiper'], ELVINCI_VERSION);
 
-    wp_add_inline_script('jquery', 'var $ = jQuery.noConflict();');
-    wp_enqueue_script('swiper-js', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.js', array(), _S_VERSION, true);
-    wp_register_script('starter_theme-main-js', _STARTER_THEME_URI . '/assets/js/scripts.js',
-        array(
-            'jquery',
-        ), _S_VERSION, $in_footer = true);
-
-    wp_enqueue_script('starter_theme-main-js');
+    wp_enqueue_script('swiper', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.js', [], '9.2.4', true);
+    wp_enqueue_script('elvinci-main', $uri . '/assets/js/scripts.js', ['jquery', 'swiper'], ELVINCI_VERSION, true);
 }
 
-add_action('wp_enqueue_scripts', 'starter_theme_scripts');
+add_action('wp_enqueue_scripts', 'elvinci_scripts');
 
 if (function_exists('acf_add_options_page')) {
     acf_add_options_page(array(
         'page_title' => 'Theme General Settings',
         'menu_title' => 'Theme Settings',
         'menu_slug' => 'theme-general-settings',
-        'capability' => 'edit_posts',
+        'capability' => 'manage_options',
         'redirect' => false
     ));
 }
 /**
- * ACG + Guttenberg Blocks.
+ * ACF blocks for the block editor.
  */
 require get_template_directory() . '/inc/acf-blocks.php';
 

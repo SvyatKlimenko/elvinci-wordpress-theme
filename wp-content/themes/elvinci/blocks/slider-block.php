@@ -1,13 +1,8 @@
 <?php
 /**
- * Block template file: slider-block.php
+ * ACF block: image slider with a title and text per slide.
  *
- * Slider Block Template.
- *
- * @param array $block The block settings and attributes.
- * @param string $content The block inner HTML (empty).
- * @param bool $is_preview True during AJAX preview.
- * @param (int|string) $post_id The post ID this block is saved to.
+ * @package elvinci
  */
 ?>
 <?php if (have_rows('slides')) : ?>
@@ -19,24 +14,30 @@
                 ?>
                     <div class="swiper-slide">
                         <div class="slider-with-text__img">
-                        <?php webp_picture(get_sub_field('image')['url'], get_sub_field('image')['alt'] ?? __('Slide Image','elvinci')); ?>
+                        <?php
+                        $image = get_sub_field('image');
+                        if (!empty($image['url'])) {
+                            elvinci_picture($image['url'], $image['alt'] ?? '');
+                        }
+                        ?>
                          </div>
                         <div class="slider-with-text__info">
-                        <h2 class="title title-decor mr-10"><?php the_sub_field('title'); ?></h2>
-                        <p class="description"><?php the_sub_field('description'); ?></p>
+                        <h2 class="title title-decor mr-10"><?php echo esc_html(get_sub_field('title')); ?></h2>
+                        <p class="description"><?php echo esc_html(get_sub_field('description')); ?></p>
                         </div>
                     </div>
                 <?php endwhile; ?>
             </div>
             <!-- Add Arrows -->
             <div class="swiper-buttons-wrapper">
-            <div class="swiper-button-next swiper-custom-button swiper-button-black">
-                <?= file_get_contents(get_template_directory_uri() . '/assets/img/slider-arrow.svg')?>
+                <button type="button" class="swiper-button-next swiper-custom-button swiper-button-black" aria-label="<?php esc_attr_e('Next slide', 'elvinci'); ?>">
+                    <?php echo elvinci_theme_svg('slider-arrow.svg'); // Theme file. ?>
+                </button>
+                <button type="button" class="swiper-button-prev swiper-custom-button swiper-button-black" aria-label="<?php esc_attr_e('Previous slide', 'elvinci'); ?>">
+                    <?php echo elvinci_theme_svg('slider-arrow.svg'); // Theme file. ?>
+                </button>
             </div>
-            <div class="swiper-button-prev swiper-custom-button swiper-button-black">
-                <?= file_get_contents(get_template_directory_uri() . '/assets/img/slider-arrow.svg')?>
-            </div>
-            </div>
+        </div>
     </section>
 <?php endif; ?>
 

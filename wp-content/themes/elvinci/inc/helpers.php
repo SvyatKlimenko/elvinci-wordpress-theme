@@ -1,60 +1,94 @@
 <?php
-
-/*
- * Debug output
- * $type – can be dump or print (var_dump and print_r respectively)
+/**
+ * Template helpers.
+ *
+ * @package elvinci
  */
-function debug_dump( $data, $die = false, $dump = true) {
-	echo "<pre>";
-	if ( $dump ) var_dump($data);
-	else print_r($data);
-	echo "</pre>";
-	if($die) wp_die();
-}
 
-function get_custom_logo_url()
+/**
+ * URL of the logo set in Customizer, or an empty string.
+ */
+function elvinci_custom_logo_url(): string
 {
-    $custom_logo_id = get_theme_mod( 'custom_logo' );
-    $image = wp_get_attachment_image_src( $custom_logo_id , 'full' );
-    return $image[0];
+    $image = wp_get_attachment_image_src((int) get_theme_mod('custom_logo'), 'full');
+
+    return $image ? $image[0] : '';
 }
 
+/**
+ * Inline an SVG that ships with the theme (assets/img), read from disk.
+ */
+function elvinci_theme_svg(string $file): string
+{
+    $path = get_template_directory() . '/assets/img/' . basename($file);
 
-// build webP pictures
-
-function build_webp_path ($url) {
-    if (str_contains($url,'wp-content/themes')) {
-        $new_url = str_replace('wp-content/themes',   'wp-content/webp-express/webp-images/themes', $url);
-        return $new_url . '.webp';
-    }else{
-        $new_url = str_replace('wp-content/uploads',   'wp-content/webp-express/webp-images/uploads', $url);
-        return $new_url . '.webp';
-    }
+    return is_readable($path) ? (string) file_get_contents($path) : '';
 }
 
-function absolute_webp_path ($url) {
-    $split_url = parse_url($url);
-    return ABSPATH . ltrim($split_url['path'], '/');
-}
-
-function get_image_alt($url){
-    $fileParts = pathinfo($url);
-    return  $fileParts ['filename'];
-}
-
-function webp_picture ($url, $alt = '', $class = 'd-flex') {
-    $webp_url = build_webp_path ($url);
-    $absolute_url = absolute_webp_path($webp_url);
-    $id = attachment_url_to_postid($url);
-    $image_attributes = wp_get_attachment_image_src( $id, 'full');
-    $alt = strlen($alt) > 0? $alt: get_image_alt($url);
-
-    $result =  '<picture class="' . $class .'">';
-    if(file_exists($absolute_url)){
-        $result .= '<source srcset="'. $webp_url . '" type="image/webp">';
+/**
+ * Inline an uploaded SVG attachment (ACF image array) with only safe SVG tags kept.
+ * Uploaded files can contain scripts, so the markup is filtered with wp_kses.
+ *
+ * @param array $image ACF image field value.
+ */
+function elvinci_attachment_svg(array $image): string
+{
+    $path = !empty($image['ID']) ? get_attached_file((int) $image['ID']) : '';
+    if (!$path || 'svg' !== strtolower(pathinfo($path, PATHINFO_EXTENSION)) || !is_readable($path)) {
+        return !empty($image['url'])
+            ? '<img src="' . esc_url($image['url']) . '" alt="' . esc_attr($image['alt'] ?? '') . '">'
+            : '';
     }
 
-    $result .= '<img src="' . $url .'" alt="' .$alt . '"  width="' . $image_attributes[1] . '" height="' . $image_attributes[2] . '"></picture>';
+    $shape = ['d' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true,
+        'stroke-linejoin' => true, 'fill-rule' => true, 'clip-rule' => true, 'transform' => true, 'opacity' => true,
+        'cx' => true, 'cy' => true, 'r' => true, 'rx' => true, 'ry' => true, 'x' => true, 'y' => true,
+        'width' => true, 'height' => true, 'points' => true, 'x1' => true, 'x2' => true, 'y1' => true, 'y2' => true,
+        'class' => true, 'id' => true, 'clip-path' => true];
+    $allowed = [
+        'svg' => ['xmlns' => true, 'viewbox' => true, 'width' => true, 'height' => true, 'fill' => true,
+            'class' => true, 'aria-hidden' => true, 'role' => true, 'focusable' => true],
+        'g' => $shape, 'path' => $shape, 'circle' => $shape, 'ellipse' => $shape, 'rect' => $shape,
+        'line' => $shape, 'polyline' => $shape, 'polygon' => $shape, 'defs' => [], 'title' => [],
+        'clippath' => ['id' => true],
+    ];
 
-    echo $result;
+    return wp_kses((string) file_get_contents($path), $allowed);
+}
+
+/**
+ * Print a <picture> with a WebP source when WebP Express has generated one.
+ *
+ * @param string $url   Image URL.
+ * @param string $alt   Alt text; defaults to the file name.
+ * @param string $class Class for the <picture> element.
+ */
+function elvinci_picture(string $url, string $alt = '', string $class = 'd-flex'): void
+{
+    $webp_url = elvinci_webp_url($url);
+    $webp_path = ABSPATH . ltrim((string) wp_parse_url($webp_url, PHP_URL_PATH), '/');
+    $image = wp_get_attachment_image_src(attachment_url_to_postid($url), 'full');
+    $alt = '' !== $alt ? $alt : pathinfo($url, PATHINFO_FILENAME);
+
+    echo '<picture class="' . esc_attr($class) . '">';
+    if (file_exists($webp_path)) {
+        echo '<source srcset="' . esc_url($webp_url) . '" type="image/webp">';
+    }
+    printf(
+        '<img src="%s" alt="%s"%s loading="lazy">',
+        esc_url($url),
+        esc_attr($alt),
+        $image ? sprintf(' width="%d" height="%d"', (int) $image[1], (int) $image[2]) : ''
+    );
+    echo '</picture>';
+}
+
+/**
+ * WebP Express stores converted images under wp-content/webp-express/webp-images.
+ */
+function elvinci_webp_url(string $url): string
+{
+    $from = str_contains($url, 'wp-content/themes') ? 'wp-content/themes' : 'wp-content/uploads';
+
+    return str_replace($from, 'wp-content/webp-express/webp-images/' . substr($from, strlen('wp-content/')), $url) . '.webp';
 }
