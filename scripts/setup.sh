@@ -2,6 +2,7 @@
 # One-time setup (safe to re-run): start containers, copy demo media,
 # install plugins, point the database at WP_URL and set the admin login.
 set -euo pipefail
+export MSYS_NO_PATHCONV=1  # Git Bash on Windows: keep container paths as-is
 cd "$(dirname "$0")/.."
 [ -f .env ] || { echo "Create .env from .env.example first"; exit 1; }
 set -a; . ./.env; set +a
@@ -31,6 +32,7 @@ else
   echo "ACF_PRO_KEY is empty: ACF Pro not installed, theme blocks will be inactive."
 fi
 
+wp core update-db --quiet
 wp theme activate elvinci --quiet
 if wp user get "$WP_ADMIN_USER" --field=ID >/dev/null 2>&1; then
   wp user update "$WP_ADMIN_USER" --user_pass="$WP_ADMIN_PASSWORD" --user_email="$WP_ADMIN_EMAIL" --quiet
