@@ -1,16 +1,11 @@
 <?php
 /**
- * The header for our theme
- *
- * This is the template that displays all of the <head> section and everything up until first section
- *
- * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ * Site header.
  *
  * @package elvinci
  */
 
 ?>
-
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -19,36 +14,39 @@
     <link rel="profile" href="https://gmpg.org/xfn/11">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?> >
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="skip-link screen-reader-text" href="#main"><?php esc_html_e('Skip to content', 'elvinci'); ?></a>
 <div class="main-wrapper">
-    <header class="header">
-        <div class="header__container js-header-wrapper">
-            <a class="header__logo" href="<?php echo esc_url(home_url('/')); ?>">
+    <header class="header js-header">
+        <div class="container header__inner">
+            <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
                 <?php $logo_url = elvinci_custom_logo_url(); ?>
                 <?php if ($logo_url) : ?>
-                    <img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                    <img class="brand__logo" src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
                 <?php else : ?>
-                    <span class="header__logo-text"><?php bloginfo('name'); ?></span>
+                    <span class="brand__name"><?php bloginfo('name'); ?></span>
+                    <?php if (get_bloginfo('description')) : ?>
+                        <span class="brand__tagline"><?php bloginfo('description'); ?></span>
+                    <?php endif; ?>
                 <?php endif; ?>
             </a>
-            <button type="button" class="header__burger js-nav-btn" aria-label="<?php esc_attr_e('Menu', 'elvinci'); ?>">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div class="header-nav__overlay"></div>
-            <nav class="header-nav js-nav">
+            <nav class="nav js-nav" id="site-nav" aria-label="<?php esc_attr_e('Main', 'elvinci'); ?>">
                 <?php
-                $args = array(
+                wp_nav_menu([
                     'walker' => new Elvinci_Walker_Nav_Menu(),
                     'container' => false,
-                    'menu_class' => 'header-nav__container',
+                    'menu_class' => 'nav__list',
                     'theme_location' => 'primary-menu',
-                    'fallback_cb' => false
-                );
-                wp_nav_menu($args);
+                    'fallback_cb' => false,
+                ]);
                 ?>
+                <div class="nav__search"><?php get_search_form(); ?></div>
             </nav>
+            <button type="button" class="burger js-nav-btn" aria-controls="site-nav" aria-expanded="false"
+                    aria-label="<?php esc_attr_e('Menu', 'elvinci'); ?>">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">

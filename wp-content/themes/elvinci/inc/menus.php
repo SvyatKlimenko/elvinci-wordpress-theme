@@ -22,7 +22,7 @@ class Elvinci_Walker_Nav_Menu extends Walker_Nav_Menu
         $is_active = in_array('current-menu-item', $classes, true);
 
         $output .= sprintf(
-            '<li id="menu-item-%d" class="header-nav__item item-%d">',
+            '<li id="menu-item-%d" class="nav__item item-%d">',
             (int) $item->ID,
             (int) $item->menu_order
         );
@@ -38,7 +38,7 @@ class Elvinci_Walker_Nav_Menu extends Walker_Nav_Menu
 
         if ($item->url && '#' !== $item->url) {
             $item_output = sprintf(
-                '<a class="header-nav__link js-link-hash%s" href="%s"%s%s>%s</a> ',
+                '<a class="nav__link%s" href="%s"%s%s>%s</a> ',
                 $is_active ? ' active' : '',
                 esc_url($item->url),
                 $attributes,
@@ -46,7 +46,7 @@ class Elvinci_Walker_Nav_Menu extends Walker_Nav_Menu
                 $title
             );
         } else {
-            $item_output = '<span class="header-nav__link disabled">' . $title . '</span>';
+            $item_output = '<span class="nav__link is-disabled">' . $title . '</span>';
         }
 
         $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);

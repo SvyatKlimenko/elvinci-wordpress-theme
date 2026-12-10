@@ -1,0 +1,138 @@
+.hero {
+  padding: 32px 0 8px;
+
+  &--block {
+    padding: 24px 0;
+  }
+
+  &__slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: $ink;
+  }
+
+  &__slide {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(420px, 56vw, 600px);
+    background: $ink;
+    color: $white;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba($ink, 0.88) 0%, rgba($ink, 0.55) 45%, rgba($ink, 0.05) 80%),
+      linear-gradient(0deg, rgba($ink, 0.6) 0%, rgba($ink, 0) 45%);
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 640px;
+    padding: 56px 56px 88px;
+  }
+
+  &__title {
+    font-size: clamp(30px, 4.2vw, 54px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+
+    a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__excerpt {
+    max-width: 52ch;
+    color: rgba($white, 0.85);
+  }
+
+  .meta {
+    color: rgba($white, 0.7);
+  }
+
+  &__arrow.swiper-button-prev,
+  &__arrow.swiper-button-next {
+    top: auto;
+    bottom: 28px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border: 1.5px solid rgba($white, 0.7);
+    border-radius: 50%;
+    color: $white;
+    background: rgba($ink, 0.2);
+
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      background: $white;
+      color: $ink;
+    }
+  }
+
+  &__arrow--prev.swiper-button-prev {
+    left: 28px;
+  }
+
+  &__arrow--next.swiper-button-next {
+    right: 28px;
+  }
+
+  .swiper-horizontal > &__dots.swiper-pagination {
+    bottom: 40px;
+    left: 50%;
+    width: auto;
+    transform: translateX(-50%);
+  }
+
+  .swiper-pagination-bullet {
+    background: $white;
+    opacity: 0.45;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: $cobalt;
+    opacity: 1;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding-top: 16px;
+
+    .container & {
+      margin: 0 -8px;
+    }
+
+    &__slide {
+      min-height: 520px;
+
+      &::after {
+        background: linear-gradient(0deg, rgba($ink, 0.92) 0%, rgba($ink, 0.6) 55%, rgba($ink, 0.1) 100%);
+      }
+    }
+
+    &__content {
+      padding: 28px 24px 84px;
+    }
+  }
+}

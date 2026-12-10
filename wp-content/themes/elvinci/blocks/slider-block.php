@@ -6,38 +6,26 @@
  */
 ?>
 <?php if (have_rows('slides')) : ?>
-    <section class="slider-with-text pt-90 pb-90">
-        <div class="swiper-container js-slider-with-text">
+    <section class="hero hero--block">
+        <div class="hero__slider swiper-container js-slider-with-text">
             <div class="swiper-wrapper">
                 <?php
+                $slide_index = 0;
                 while (have_rows('slides')) : the_row();
-                ?>
-                    <div class="swiper-slide">
-                        <div class="slider-with-text__img">
-                        <?php
-                        $image = get_sub_field('image');
-                        if (!empty($image['url'])) {
-                            elvinci_picture($image['url'], $image['alt'] ?? '');
-                        }
-                        ?>
-                         </div>
-                        <div class="slider-with-text__info">
-                        <h2 class="title title-decor mr-10"><?php echo esc_html(get_sub_field('title')); ?></h2>
-                        <p class="description"><?php echo esc_html(get_sub_field('description')); ?></p>
+                    $image = get_sub_field('image'); ?>
+                    <div class="swiper-slide hero__slide">
+                        <?php if (!empty($image['url'])) : ?>
+                            <img class="hero__image" src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt'] ?? ''); ?>" <?php echo 0 === $slide_index ? '' : 'loading="lazy"'; ?>>
+                        <?php endif; ?>
+                        <div class="hero__content">
+                            <h2 class="hero__title"><?php echo esc_html(get_sub_field('title')); ?></h2>
+                            <p class="hero__excerpt"><?php echo esc_html(get_sub_field('description')); ?></p>
                         </div>
                     </div>
-                <?php endwhile; ?>
+                    <?php $slide_index++;
+                endwhile; ?>
             </div>
-            <!-- Add Arrows -->
-            <div class="swiper-buttons-wrapper">
-                <button type="button" class="swiper-button-next swiper-custom-button swiper-button-black" aria-label="<?php esc_attr_e('Next slide', 'elvinci'); ?>">
-                    <?php echo elvinci_theme_svg('slider-arrow.svg'); // Theme file. ?>
-                </button>
-                <button type="button" class="swiper-button-prev swiper-custom-button swiper-button-black" aria-label="<?php esc_attr_e('Previous slide', 'elvinci'); ?>">
-                    <?php echo elvinci_theme_svg('slider-arrow.svg'); // Theme file. ?>
-                </button>
-            </div>
+            <?php get_template_part('template-parts/slider-controls'); ?>
         </div>
     </section>
 <?php endif; ?>
-

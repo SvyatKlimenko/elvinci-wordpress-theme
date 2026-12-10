@@ -1,32 +1,12 @@
 import headerMenu from "./headerMenu";
 
-const headerOnScroll = () => {
-    const header = $('.header'),
-        tabletBreakpoint = 991.98;
-
-    if ($(window).width() <= tabletBreakpoint) {
-        header.addClass('header-fixed');
-    }
-    if (header.hasClass('open-menu') && $(window).width() <= tabletBreakpoint) {
-        return 0;
-    }
-    const offsetScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-    offsetScroll > 0 && $(window).width() > tabletBreakpoint ? header.addClass('header-fixed') : header.removeClass('header-fixed');
-};
-
 const initHeader = () => {
+    const header = $('.js-header');
+    const onScroll = () => header.toggleClass('is-scrolled', (window.scrollY || 0) > 8);
 
-    headerOnScroll();
     headerMenu();
-    $(window).on('scroll', () => {
-        headerOnScroll();
-    });
-
-    $(window).on('resize', function () {
-        headerOnScroll();
-    })
-
+    onScroll();
+    $(window).on('scroll', onScroll);
 };
 
 export default initHeader;

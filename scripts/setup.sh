@@ -40,6 +40,12 @@ else
   wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=administrator --user_pass="$WP_ADMIN_PASSWORD" --quiet
 fi
 wp option update admin_email "$WP_ADMIN_EMAIL" --quiet
+# The seeded "admin" account (ID 1) must not keep its old password if you chose another admin name.
+if [ "$WP_ADMIN_USER" != "admin" ] && wp user get 1 --field=ID >/dev/null 2>&1; then
+  wp user update 1 --user_pass="$(head -c 24 /dev/urandom | base64)" --quiet
+fi
+# Rebuild thumbnail sizes for the demo images (only the originals are stored in seed/uploads).
+wp media regenerate --yes --quiet || true
 wp rewrite structure '/%postname%/' --hard --quiet || true
 wp cache flush --quiet || true
 echo "Done: $WP_URL  (admin: $WP_URL/wp-admin)"

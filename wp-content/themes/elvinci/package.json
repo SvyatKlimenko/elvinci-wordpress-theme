@@ -1,6 +1,6 @@
 {
   "name": "elvinci",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Front-end build for the Elvinci WordPress theme",
   "devDependencies": {
     "@babel/core": "^7.15.0",
@@ -18,9 +18,10 @@
     "sass-loader": "^16.0.0",
     "style-loader": "^4.0.0",
     "stylelint": "^16.12.0",
+    "stylelint-config-standard-scss": "^14.0.0",
+    "swiper": "^11.2.10",
     "webpack": "^5.97.0",
-    "webpack-cli": "^6.0.0",
-    "stylelint-config-standard-scss": "^14.0.0"
+    "webpack-cli": "^6.0.0"
   },
   "scripts": {
     "start": "webpack --watch --mode=development",

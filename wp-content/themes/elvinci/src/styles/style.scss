@@ -1,10 +1,13 @@
+// Elvinci 2026: off-white magazine, bold display headlines, cobalt labels.
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@import 'swiper/css/effect-fade';
 @import './common/variables';
-@import './common/general';
-@import './common/typography';
-@import './common/keyframes';
+@import './common/base';
+@import './common/layout';
 @import './components/header';
+@import './components/hero';
+@import './components/cards';
+@import './components/article';
 @import './components/footer';
-
-// Guttenberg Blocks
- @import './components/sliderWithTextBlock';
- @import './components/postsGridLayoutBlock';
