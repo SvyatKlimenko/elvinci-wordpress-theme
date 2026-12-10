@@ -5,6 +5,7 @@
     opacity: 0;
     background-color: transparent;
   }
+
   100% {
     transform: translateY(0%);
     visibility: visible;
@@ -20,9 +21,11 @@
     visibility: visible;
     background-color: $violet;
   }
+
   80% {
     opacity: 1;
   }
+
   100% {
     transform: translateX(100%);
     opacity: 0;
@@ -30,15 +33,18 @@
     background-color: transparent;
   }
 }
+
 @keyframes navOpen {
   0% {
     visibility: hidden;
     opacity: 0;
   }
+
   10% {
     visibility: visible;
     opacity: 0;
   }
+
   100% {
     visibility: visible;
     opacity: 1;
@@ -50,10 +56,12 @@
     opacity: 1;
     visibility: visible;
   }
+
   99% {
     visibility: visible;
     opacity: 0;
   }
+
   100% {
     opacity: 0;
     visibility: hidden;

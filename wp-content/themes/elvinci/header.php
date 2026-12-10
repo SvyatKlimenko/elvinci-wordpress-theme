@@ -23,23 +23,24 @@
 <div class="main-wrapper">
     <header class="header">
         <div class="header__container js-header-wrapper">
-            <a class="header__logo" href="/">
-                <picture>
-<!--                    <source srcset="--><?//= build_webp_path(get_custom_logo_url()); ?><!--" type="image/webp">-->
-                    <img src="<?= esc_attr(get_custom_logo_url()); ?>"
-                         alt="<?= the_title() ?>">
-                </picture>
+            <a class="header__logo" href="<?php echo esc_url(home_url('/')); ?>">
+                <?php $logo_url = elvinci_custom_logo_url(); ?>
+                <?php if ($logo_url) : ?>
+                    <img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                <?php else : ?>
+                    <span class="header__logo-text"><?php bloginfo('name'); ?></span>
+                <?php endif; ?>
             </a>
-            <div class="header__burger js-nav-btn">
+            <button type="button" class="header__burger js-nav-btn" aria-label="<?php esc_attr_e('Menu', 'elvinci'); ?>">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <div class="header-nav__overlay"></div>
             <nav class="header-nav js-nav">
                 <?php
                 $args = array(
-                    'walker' => new Basic_Walker(),
+                    'walker' => new Elvinci_Walker_Nav_Menu(),
                     'container' => false,
                     'menu_class' => 'header-nav__container',
                     'theme_location' => 'primary-menu',

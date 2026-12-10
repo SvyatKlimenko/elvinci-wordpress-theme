@@ -82,10 +82,12 @@
     .container {
       flex-direction: column;
     }
+
     &__categories {
       margin-top: 48px;
       margin-bottom: 48px;
     }
+
     &__tags {
       margin-bottom: 48px;
       columns: 2;
@@ -140,6 +142,7 @@
   @media screen and (max-width: $breakpoint-sm) {
     display: flex;
     align-items: center;
+
     &__title{
       margin-bottom: 0;
       margin-right: 32px ;

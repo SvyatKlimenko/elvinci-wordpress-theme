@@ -1,14 +1,14 @@
 <?php
 if (function_exists('acf_register_block_type')) {
-    add_action('acf/init', 'register_acf_block_types');
+    add_action('acf/init', 'elvinci_register_acf_blocks');
 }
 
-function register_acf_block_types()
+function elvinci_register_acf_blocks()
 {
     acf_register_block_type(
         array(
             'supports' => array( 'anchor' => true ),
-            'name' => 'Slider Block',
+            'name' => 'slider-block',
             'title' => __('Slider Block','elvinci'),
             'render_template' => 'blocks/slider-block.php',
             'icon' => 'block-default',

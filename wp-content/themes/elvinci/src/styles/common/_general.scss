@@ -22,6 +22,7 @@ main {
   margin: 0 auto;
   width: 100%;
   overflow: hidden;
+
   &::after {
     content: '';
     position: absolute;
@@ -154,13 +155,14 @@ button {
     z-index: -1;
     background-color: $violet;
   }
+
   &::after{
     content: '';
     width: 0;
     height: 0;
     border-style: solid;
     border-width: 0 0 206px 101vw;
-    border-color: transparent transparent $white transparent;
+    border-color: transparent transparent $white;
     transform: rotate(0deg);
     position: absolute;
     left: -1vw;
@@ -173,20 +175,25 @@ button {
   &-after-header {
     padding-top: 140px;
   }
+
   &-90{
     padding-top: 90px;
   }
 }
+
 .pb {
   &-90{
     padding-bottom: 90px;
   }
 }
+
 .mb-0{
   margin-bottom: 0;
 }
+
 .title-decor{
   display: inline;
+
   &::before{
     content: '';
     height: 11px;
@@ -198,6 +205,7 @@ button {
     top: -4px;
     background-image: url("../../../assets/img/title-decor.svg");
   }
+
   &.mr-10::before {
       margin-right: 10px;
   }
@@ -207,17 +215,21 @@ button {
   main::after{
     content: none;
   }
+
   .custom-logo-mobile {
     display: flex;
   }
+
   .pt {
     &-after-header {
       padding-top: 100px;
     }
+
     &-90{
       padding-top: 60px;
     }
   }
+
   .pb {
     &-90{
       padding-bottom: 60px;
@@ -232,23 +244,24 @@ button {
 }
 
 @media screen and (max-width: $breakpoint-sm) {
-
   .container {
     padding-left: 20px;
     padding-right: 20px;
   }
+
   .purple-bg{
     &::before{
       height:  780px;
       width: 100vw;
     }
+
     &::after{
       content: '';
       width: 0;
       height: 0;
       border-style: solid;
       border-width: 0 0 86px 108vw;
-      border-color: transparent transparent $white transparent;
+      border-color: transparent transparent $white;
       transform: rotate(0deg);
       position: absolute;
       left: -6vw;

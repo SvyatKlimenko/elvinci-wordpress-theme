@@ -1,6 +1,8 @@
-# wp-simple-blog-app
+# Elvinci: WordPress blog theme
 
-Custom WordPress theme **elvinci**: a news/blog site with a hero slider and a posts grid built as ACF Pro blocks, SCSS + webpack build.
+Custom WordPress theme **Elvinci**: a news/blog site with a hero slider and a posts grid built as ACF Pro blocks, SCSS + webpack build.
+
+**Stack:** WordPress 6.9, PHP 8.3, ACF Pro blocks, SCSS (Dart Sass), webpack 5, Swiper, Docker Compose.
 
 The repository holds only my code (the theme) plus everything needed to run it: Docker Compose, a demo database and demo media. WordPress core and plugins are installed at setup time.
 
@@ -26,6 +28,7 @@ cd wp-content/themes/elvinci
 npm install
 npm run start   # watch
 npm run build   # production assets into assets/
+npm run lint:css
 ```
 
 Compiled assets are committed in `assets/`, so the site works without a Node build.
@@ -40,3 +43,15 @@ seed/database.sql         demo content
 seed/uploads/             demo images
 wp-content/themes/elvinci theme source
 ```
+
+## What was improved (December 2026)
+
+- **Security:** all template output is escaped (`esc_html`, `esc_url`, `esc_attr`); SVG icons from the media library are sanitized with `wp_kses` and an SVG allowlist instead of being printed raw; theme icons are read from disk, not over HTTP.
+- **Options page** now needs `manage_options` instead of a weaker capability.
+- **Menu walker** rewritten: escaped titles and URLs, `aria-current` on the active item, removed code that read a menu item by index without checks.
+- **Accessibility:** the burger and slider arrows are real `<button>` elements with labels; the 404 page has text and a link home; external social links use `rel="noopener"`.
+- **Build:** moved from the deprecated `node-sass` to Dart Sass, updated webpack and loaders, modern Stylelint config; BrowserSync only runs in watch mode. The compiled CSS was compared rule by rule with the old one: same rules, only modern shorthands.
+- **Cleanup:** removed debug helpers, the unused jQuery `noConflict` snippet and a stray `fonts.rar`; functions and classes use the `elvinci_` prefix; text domain loaded.
+- **CI:** GitHub Actions runs `php -l`, Stylelint and a production build.
+
+Tested in Docker (WordPress 6.9, PHP 8.3, `display_errors` on): home, search and 404 pages render with no PHP notices. ACF blocks were not render-tested because ACF Pro needs a license key.
