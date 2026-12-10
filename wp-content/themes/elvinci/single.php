@@ -19,7 +19,7 @@ while (have_posts()) :
         </header>
         <?php if (has_post_thumbnail()) : ?>
             <figure class="article__cover container">
-                <?php the_post_thumbnail('full', ['loading' => 'eager']); ?>
+                <?php the_post_thumbnail('full', ['loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(min-width: 1240px) 1200px, 100vw']); ?>
             </figure>
         <?php endif; ?>
         <div class="article__content container container--narrow entry-content">

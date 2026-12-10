@@ -1,5 +1,5 @@
 import Swiper from 'swiper';
-import {Navigation, Pagination, Autoplay, EffectFade, A11y} from 'swiper/modules';
+import {Navigation, Pagination, EffectFade, A11y, Keyboard} from 'swiper/modules';
 
 const sliderWithTextBlock = (container) => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,13 +10,14 @@ const sliderWithTextBlock = (container) => {
         }
         // eslint-disable-next-line no-new
         new Swiper(el, {
-            modules: [Navigation, Pagination, Autoplay, EffectFade, A11y],
+            modules: [Navigation, Pagination, EffectFade, A11y, Keyboard],
             effect: 'fade',
             fadeEffect: {crossFade: true},
             speed: reduceMotion ? 0 : 600,
             grabCursor: true,
             loop: el.querySelectorAll('.swiper-slide').length > 1,
-            autoplay: reduceMotion ? false : {delay: 7000, disableOnInteraction: true, pauseOnMouseEnter: true},
+            // No autoplay: slides change only when the reader asks (WCAG 2.2.2).
+            keyboard: {enabled: true, onlyInViewport: true},
             a11y: {enabled: true},
             navigation: {
                 nextEl: el.querySelector('.swiper-button-next'),

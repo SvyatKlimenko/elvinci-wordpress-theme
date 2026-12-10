@@ -11,16 +11,9 @@ function elvinci_register_acf_blocks()
             'name' => 'slider-block',
             'title' => __('Slider Block','elvinci'),
             'render_template' => 'blocks/slider-block.php',
-            'icon' => 'block-default',
+            'icon' => 'images-alt2',
             'keywords' => array('Slider Block'),
-            'example' => array(
-                'attributes' => array(
-                    'mode' => 'preview',
-                    'data' => array(
-                        'image' => '<img src="' . get_template_directory_uri() . '/blocks/slider-block.jpg" style="width:100%;display: block; margin: 0 auto;">'
-                    ),
-                ),
-            ),
+            'enqueue_assets' => 'elvinci_block_assets',
         )
     );
 
@@ -30,16 +23,19 @@ function elvinci_register_acf_blocks()
             'name' => 'posts_grid_layout',
             'title' => __('Posts grid layout','elvinci'),
             'render_template' => 'blocks/posts-grid-layout-block.php',
-            'icon' => 'block-default',
+            'icon' => 'grid-view',
             'keywords' => array('Posts grid layout','grid','posts'),
-            'example' => array(
-                'attributes' => array(
-                    'mode' => 'preview',
-                    'data' => array(
-                        'image' => '<img src="' . get_template_directory_uri() . '/blocks/posts-grid-layout-block.jpg" style="width:100%;display: block; margin: 0 auto;">'
-                    ),
-                ),
-            ),
+            'enqueue_assets' => 'elvinci_block_assets',
         )
     );
+}
+
+/**
+ * Front-end script for the slider block, also loaded in the block editor preview.
+ */
+function elvinci_block_assets()
+{
+    if (is_admin()) {
+        wp_enqueue_script('elvinci-main', get_template_directory_uri() . '/assets/js/scripts.js', ['jquery'], ELVINCI_VERSION, true);
+    }
 }

@@ -5,9 +5,9 @@
  * @package elvinci
  */
 
-$footer_excerpt = get_field('footer_excerpt', 'option');
-$socials_title = get_field('socials_title', 'option');
-$socials = get_field('socials', 'option');
+$footer_excerpt = elvinci_field('footer_excerpt', 'option');
+$socials_title = elvinci_field('socials_title', 'option');
+$socials = elvinci_field('socials', 'option');
 $footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false, 'orderby' => 'name']);
 ?>
     </main>

@@ -9,7 +9,7 @@ get_header();
 
 if (is_search()) {
     /* translators: %s: search query */
-    $list_title = sprintf(__('Search: %s', 'elvinci'), get_search_query());
+    $list_title = '' !== get_search_query() ? sprintf(__('Results for “%s”', 'elvinci'), get_search_query()) : __('All posts', 'elvinci');
 } elseif (is_archive()) {
     $list_title = wp_strip_all_tags(get_the_archive_title());
 } else {
@@ -20,7 +20,7 @@ if (is_search()) {
         <div class="container">
             <header class="list-head">
                 <p class="kicker"><?php echo is_search() ? esc_html__('Search', 'elvinci') : esc_html__('Archive', 'elvinci'); ?></p>
-                <h1 class="list-head__title"><?php echo esc_html(is_search() ? get_search_query() : $list_title); ?></h1>
+                <h1 class="list-head__title"><?php echo esc_html($list_title); ?></h1>
                 <?php if (is_archive() && get_the_archive_description()) : ?>
                     <div class="list-head__text"><?php echo wp_kses_post(get_the_archive_description()); ?></div>
                 <?php endif; ?>

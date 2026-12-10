@@ -38,7 +38,7 @@ class Elvinci_Walker_Nav_Menu extends Walker_Nav_Menu
 
         if ($item->url && '#' !== $item->url) {
             $item_output = sprintf(
-                '<a class="nav__link js-link-hash%s" href="%s"%s%s>%s</a> ',
+                '<a class="nav__link%s" href="%s"%s%s>%s</a> ',
                 $is_active ? ' active' : '',
                 esc_url($item->url),
                 $attributes,

@@ -11,7 +11,7 @@
 
 get_header();
 
-$use_blocks = function_exists('acf_register_block_type') && have_posts() && has_blocks(get_queried_object_id());
+$use_blocks = function_exists('acf_register_block_type') && is_page() && has_blocks(get_queried_object_id());
 
 if ($use_blocks) : ?>
     <div class="container page-blocks">
@@ -20,8 +20,12 @@ if ($use_blocks) : ?>
             the_content();
         endwhile; ?>
     </div>
-<?php else :
-    $sticky = array_map('intval', get_option('sticky_posts', []));
+<?php else : ?>
+    <h1 class="screen-reader-text"><?php bloginfo('name'); ?></h1>
+    <?php
+    $sticky = get_option('sticky_posts', []);
+    // Only published sticky posts (a sticky draft or trashed post stays in the option).
+    $sticky = $sticky ? get_posts(['post__in' => array_map('intval', $sticky), 'fields' => 'ids', 'numberposts' => 3, 'ignore_sticky_posts' => true]) : [];
     $latest = get_posts([
         'numberposts' => 10,
         'fields' => 'ids',

@@ -49,4 +49,4 @@
             </button>
         </div>
     </header>
-    <main class="main" id="main">
+    <main class="main" id="main" tabindex="-1">

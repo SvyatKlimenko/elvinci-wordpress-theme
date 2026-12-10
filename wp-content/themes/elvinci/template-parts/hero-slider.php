@@ -14,12 +14,14 @@ if (!$hero_ids) {
     <div class="container">
         <div class="hero__slider swiper-container js-slider-with-text">
             <div class="swiper-wrapper">
-                <?php foreach ($hero_ids as $index => $hero_id) :
-                    $thumbnail = get_the_post_thumbnail_url($hero_id, 'full'); ?>
+                <?php foreach ($hero_ids as $index => $hero_id) : ?>
                     <article class="swiper-slide hero__slide">
-                        <?php if ($thumbnail) : ?>
-                            <img class="hero__image" src="<?php echo esc_url($thumbnail); ?>" alt="" <?php echo 0 === $index ? 'fetchpriority="high"' : 'loading="lazy"'; ?>>
-                        <?php endif; ?>
+                        <?php
+                        echo get_the_post_thumbnail($hero_id, 'full', array_merge(
+                            ['class' => 'hero__image', 'alt' => '', 'sizes' => '(min-width: 1240px) 1200px, 100vw'],
+                            0 === $index ? ['fetchpriority' => 'high', 'loading' => 'eager'] : ['loading' => 'lazy']
+                        ));
+                        ?>
                         <div class="hero__content">
                             <?php elvinci_category_badge($hero_id, __('Featured story', 'elvinci')); ?>
                             <h2 class="hero__title"><a href="<?php echo esc_url(get_permalink($hero_id)); ?>"><?php echo esc_html(get_the_title($hero_id)); ?></a></h2>

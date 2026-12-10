@@ -16,16 +16,6 @@ function elvinci_custom_logo_url(): string
 }
 
 /**
- * Inline an SVG that ships with the theme (assets/img), read from disk.
- */
-function elvinci_theme_svg(string $file): string
-{
-    $path = get_template_directory() . '/assets/img/' . basename($file);
-
-    return is_readable($path) ? (string) file_get_contents($path) : '';
-}
-
-/**
  * Inline an uploaded SVG attachment (ACF image array) with only safe SVG tags kept.
  * Uploaded files can contain scripts, so the markup is filtered with wp_kses.
  *
@@ -57,48 +47,12 @@ function elvinci_attachment_svg(array $image): string
 }
 
 /**
- * Print a <picture> with a WebP source when WebP Express has generated one.
- *
- * @param string $url   Image URL.
- * @param string $alt   Alt text; defaults to the file name.
- * @param string $class Class for the <picture> element.
- */
-function elvinci_picture(string $url, string $alt = '', string $class = 'd-flex'): void
-{
-    $webp_url = elvinci_webp_url($url);
-    $webp_path = ABSPATH . ltrim((string) wp_parse_url($webp_url, PHP_URL_PATH), '/');
-    $image = wp_get_attachment_image_src(attachment_url_to_postid($url), 'full');
-    $alt = '' !== $alt ? $alt : pathinfo($url, PATHINFO_FILENAME);
-
-    echo '<picture class="' . esc_attr($class) . '">';
-    if (file_exists($webp_path)) {
-        echo '<source srcset="' . esc_url($webp_url) . '" type="image/webp">';
-    }
-    printf(
-        '<img src="%s" alt="%s"%s loading="lazy">',
-        esc_url($url),
-        esc_attr($alt),
-        $image ? sprintf(' width="%d" height="%d"', (int) $image[1], (int) $image[2]) : ''
-    );
-    echo '</picture>';
-}
-
-/**
- * WebP Express stores converted images under wp-content/webp-express/webp-images.
- */
-function elvinci_webp_url(string $url): string
-{
-    $from = str_contains($url, 'wp-content/themes') ? 'wp-content/themes' : 'wp-content/uploads';
-
-    return str_replace($from, 'wp-content/webp-express/webp-images/' . substr($from, strlen('wp-content/')), $url) . '.webp';
-}
-
-/**
  * Estimated reading time in minutes (200 words per minute, at least 1).
  */
 function elvinci_reading_time(int $post_id): int
 {
-    $words = str_word_count(wp_strip_all_tags((string) get_post_field('post_content', $post_id)));
+    // Unicode-aware word count: str_word_count() only knows ASCII letters.
+    $words = (int) preg_match_all('/[\p{L}\p{N}][\p{L}\p{N}\p{M}\'’-]*/u', wp_strip_all_tags((string) get_post_field('post_content', $post_id)));
 
     return max(1, (int) ceil($words / 200));
 }

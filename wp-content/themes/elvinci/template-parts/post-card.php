@@ -9,13 +9,10 @@
 $card_id = (int) ($args['post_id'] ?? get_the_ID());
 $permalink = get_permalink($card_id);
 $card_title = get_the_title($card_id);
-$thumbnail = get_the_post_thumbnail_url($card_id, 'medium_large');
 ?>
 <article class="card">
     <a class="card__media" href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
-        <?php if ($thumbnail) : ?>
-            <img src="<?php echo esc_url($thumbnail); ?>" alt="" loading="lazy">
-        <?php endif; ?>
+        <?php echo get_the_post_thumbnail($card_id, 'thumbnail', ['alt' => '', 'loading' => 'lazy']); ?>
     </a>
     <div class="card__body">
         <?php elvinci_category_badge($card_id); ?>
