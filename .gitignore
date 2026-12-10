@@ -1,0 +1,11 @@
+.env
+auth.json
+wp-content/uploads/
+wp-content/plugins/
+node_modules/
+*.sql.gz
+*.zip
+wp-config.php
+.idea/
+.DS_Store
+!seed/database.sql

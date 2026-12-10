@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# One-time setup (safe to re-run): start containers, copy demo media,
+# install plugins, point the database at WP_URL and set the admin login.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[ -f .env ] || { echo "Create .env from .env.example first"; exit 1; }
+set -a; . ./.env; set +a
+
+mkdir -p wp-content/uploads
+cp -rn seed/uploads/. wp-content/uploads/ 2>/dev/null || true
+
+docker compose up -d
+wp() { docker compose run --rm -T wpcli wp "$@"; }
+
+echo "Waiting for WordPress files..."
+for i in $(seq 1 60); do
+  docker compose exec -T wordpress test -f /var/www/html/wp-includes/version.php && break
+  sleep 2
+done
+docker compose exec -T wordpress chown -R www-data:www-data /var/www/html/wp-content/uploads
+
+SEED_URL="http://localhost:8080"
+if [ "$WP_URL" != "$SEED_URL" ]; then
+  wp search-replace "$SEED_URL" "$WP_URL" --all-tables --skip-columns=guid --quiet
+fi
+
+wp plugin install svg-support --activate --quiet || true
+if [ -n "${ACF_PRO_KEY:-}" ]; then
+  wp plugin install "https://connect.advancedcustomfields.com/v2/plugins/download?p=pro&k=${ACF_PRO_KEY}" --activate --force --quiet
+else
+  echo "ACF_PRO_KEY is empty: ACF Pro not installed, theme blocks will be inactive."
+fi
+
+wp theme activate elvinci --quiet
+if wp user get "$WP_ADMIN_USER" --field=ID >/dev/null 2>&1; then
+  wp user update "$WP_ADMIN_USER" --user_pass="$WP_ADMIN_PASSWORD" --user_email="$WP_ADMIN_EMAIL" --quiet
+else
+  wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=administrator --user_pass="$WP_ADMIN_PASSWORD" --quiet
+fi
+wp option update admin_email "$WP_ADMIN_EMAIL" --quiet
+wp rewrite structure '/%postname%/' --hard --quiet || true
+wp cache flush --quiet || true
+echo "Done: $WP_URL  (admin: $WP_URL/wp-admin)"
