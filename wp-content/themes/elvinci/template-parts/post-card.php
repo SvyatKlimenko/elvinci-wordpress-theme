@@ -12,7 +12,7 @@ $card_title = get_the_title($card_id);
 ?>
 <article class="card">
     <a class="card__media" href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
-        <?php echo get_the_post_thumbnail($card_id, 'thumbnail', ['alt' => '', 'loading' => 'lazy']); ?>
+        <?php echo get_the_post_thumbnail($card_id, 'medium', ['alt' => '', 'loading' => 'lazy', 'sizes' => '140px']); ?>
     </a>
     <div class="card__body">
         <?php elvinci_category_badge($card_id); ?>
