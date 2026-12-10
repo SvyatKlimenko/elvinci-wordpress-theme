@@ -17,7 +17,7 @@ cp .env.example .env      # set passwords, WP_URL and ACF_PRO_KEY
 
 Open `WP_URL` (default http://localhost:8080). Admin: `WP_URL/wp-admin` with `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD` from `.env`.
 
-- **ACF Pro** is a paid plugin and is not stored here. Put your license key in `ACF_PRO_KEY`; `setup.sh` downloads it from ACF's official endpoint. Without a key the site still runs, but the ACF blocks and the options page are hidden.
+- **ACF Pro** is a paid plugin and is not stored here. Put your license key in `ACF_PRO_KEY`; `setup.sh` downloads it from ACF's official endpoint. Without a key the site still runs: the home page builds the same layout (featured slider, latest posts, topics) from the latest posts, and only the ACF options page is missing.
 - `seed/database.sql` is a sanitized demo database (no real users or emails). It is imported automatically the first time the database volume is created. To start over: `docker compose down -v && ./scripts/setup.sh`.
 - On a server, put a reverse proxy with HTTPS (Caddy, Nginx, Traefik) in front of `WP_PORT` and set `WP_URL` to the public address before running `setup.sh`.
 
@@ -43,6 +43,16 @@ seed/database.sql         demo content
 seed/uploads/             demo images
 wp-content/themes/elvinci theme source
 ```
+
+## Redesign (December 2026)
+
+A magazine look: off-white page, bold uppercase Spartan headlines, cobalt category labels.
+
+- Home: full-width featured slider (category, title, excerpt, author, date, reading time), "Latest posts" cards with square thumbnails, and a topics strip with categories and tags.
+- The home page works without ACF Pro: it uses the ACF blocks when they are available and otherwise builds the same layout from the latest posts.
+- New templates for single posts (wide cover, readable text column, tags, "More stories"), pages, archives and search with pagination, plus a custom search form.
+- New header with the menu, search and a mobile panel (Escape closes it, `aria-expanded` is kept in sync). New footer with categories, an optional footer menu and the ACF socials.
+- Swiper is bundled with the theme from npm instead of being loaded from a CDN. The slider autoplays and stops when reduced motion is on.
 
 ## What was improved (December 2026)
 

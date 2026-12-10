@@ -3,7 +3,6 @@ const scrollToAnchor = (navClass) => {
     const scrollToHash = (hash) => {
         let $target = $(hash);
         if ($target.length > 0) {
-            console.log($target.length)
             $(navClass).addClass('prevent-change');
             let headerHeight = $('header').outerHeight();
 
@@ -28,7 +27,7 @@ const scrollToAnchor = (navClass) => {
     });
 
     if (window.location.hash !== '') {
-        scrollToHash();
+        scrollToHash(window.location.hash);
     }
 
 };

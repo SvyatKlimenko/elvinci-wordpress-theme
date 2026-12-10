@@ -76,11 +76,9 @@ function elvinci_scripts()
 
     wp_enqueue_style('elvinci-fonts', $uri . '/assets/fonts/stylesheet.css', [], ELVINCI_VERSION);
     wp_enqueue_style('elvinci-normalize', $uri . '/assets/styles/normalize.css', [], ELVINCI_VERSION);
-    wp_enqueue_style('swiper', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.css', [], '9.2.4');
-    wp_enqueue_style('elvinci-style', $uri . '/assets/styles/styles.css', ['elvinci-normalize', 'swiper'], ELVINCI_VERSION);
+    wp_enqueue_style('elvinci-style', $uri . '/assets/styles/styles.css', ['elvinci-normalize'], ELVINCI_VERSION);
 
-    wp_enqueue_script('swiper', 'https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.4/swiper-bundle.min.js', [], '9.2.4', true);
-    wp_enqueue_script('elvinci-main', $uri . '/assets/js/scripts.js', ['jquery', 'swiper'], ELVINCI_VERSION, true);
+    wp_enqueue_script('elvinci-main', $uri . '/assets/js/scripts.js', ['jquery'], ELVINCI_VERSION, true);
 }
 
 add_action('wp_enqueue_scripts', 'elvinci_scripts');

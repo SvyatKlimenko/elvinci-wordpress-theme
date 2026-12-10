@@ -1,26 +1,24 @@
 const headerMenu = () => {
-    const header = $('header'),
-        navBtn= $('.js-nav-btn'),
-        navWrapper = $('.js-header-wrapper');
+    const header = $('.js-header'),
+        navBtn = $('.js-nav-btn');
 
-    function open() {
-        header.addClass('open-menu');
-        navBtn.addClass('active');
-        navWrapper.removeClass('menu-down')
-        navWrapper.addClass('menu-up')
-    }
-    function close() {
-        header.removeClass('open-menu');
-        navBtn.removeClass('active');
-        navWrapper.removeClass('menu-up')
-        navWrapper.addClass('menu-down')
-    }
-    navBtn.on('click', () => {
-        if (!header.hasClass('open-menu')) {
-            open();
-        }else{
-            close();
+    const setOpen = (open) => {
+        header.toggleClass('open-menu', open);
+        navBtn.attr('aria-expanded', open ? 'true' : 'false');
+        $('body').toggleClass('menu-open', open);
+    };
+
+    navBtn.on('click', () => setOpen(!header.hasClass('open-menu')));
+    $(document).on('keydown', (event) => {
+        if (event.key === 'Escape' && header.hasClass('open-menu')) {
+            setOpen(false);
+            navBtn.trigger('focus');
         }
-   })
-}
+    });
+    $(window).on('resize', () => {
+        if (window.innerWidth > 991 && header.hasClass('open-menu')) {
+            setOpen(false);
+        }
+    });
+};
 export default headerMenu;

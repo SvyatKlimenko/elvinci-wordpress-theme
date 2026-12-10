@@ -1,26 +1,59 @@
 <?php
 /**
- * The front page template file
+ * Front page.
  *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ * With ACF Pro active, the page content (ACF slider and posts grid blocks) is shown.
+ * Without it, the same magazine layout is built from the latest posts, so the theme
+ * works out of the box.
  *
  * @package elvinci
  */
 
 get_header();
-?>
-    <div class="purple-bg">
-        <div class="container pt-after-header d-flex-column">
-            <?php while (have_posts()) :
-                the_post();
-                the_content();
-            endwhile; ?>
-        </div>
+
+$use_blocks = function_exists('acf_register_block_type') && have_posts() && has_blocks(get_queried_object_id());
+
+if ($use_blocks) : ?>
+    <div class="container page-blocks">
+        <?php while (have_posts()) :
+            the_post();
+            the_content();
+        endwhile; ?>
     </div>
-<?php
+<?php else :
+    $sticky = array_map('intval', get_option('sticky_posts', []));
+    $latest = get_posts([
+        'numberposts' => 10,
+        'fields' => 'ids',
+        'ignore_sticky_posts' => true,
+        'post__not_in' => $sticky,
+    ]);
+    $featured = array_slice(array_merge($sticky, $latest), 0, 3);
+    // With few posts, repeat the featured ones in the list rather than leave gaps.
+    $rest = array_values(array_diff($latest, $featured));
+    if (count($rest) < 6) {
+        $rest = $latest;
+    }
+
+    get_template_part('template-parts/hero-slider', null, ['post_ids' => $featured]);
+    ?>
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><?php esc_html_e('Latest posts', 'elvinci'); ?></h2>
+            </div>
+            <div class="cards">
+                <?php foreach (array_slice($rest, 0, 6) as $post_id) {
+                    get_template_part('template-parts/post-card', null, ['post_id' => $post_id]);
+                } ?>
+            </div>
+            <?php $posts_page = (int) get_option('page_for_posts'); ?>
+            <a class="button button--ghost section__more" href="<?php echo esc_url($posts_page ? get_permalink($posts_page) : home_url('/?s=')); ?>">
+                <?php esc_html_e('All posts', 'elvinci'); ?>
+            </a>
+        </div>
+    </section>
+    <?php get_template_part('template-parts/topics'); ?>
+<?php endif;
+
 get_footer();

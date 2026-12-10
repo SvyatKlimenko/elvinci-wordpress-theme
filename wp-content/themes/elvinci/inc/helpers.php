@@ -92,3 +92,74 @@ function elvinci_webp_url(string $url): string
 
     return str_replace($from, 'wp-content/webp-express/webp-images/' . substr($from, strlen('wp-content/')), $url) . '.webp';
 }
+
+/**
+ * Estimated reading time in minutes (200 words per minute, at least 1).
+ */
+function elvinci_reading_time(int $post_id): int
+{
+    $words = str_word_count(wp_strip_all_tags((string) get_post_field('post_content', $post_id)));
+
+    return max(1, (int) ceil($words / 200));
+}
+
+/**
+ * First category of a post, or null.
+ */
+function elvinci_primary_category(int $post_id): ?WP_Term
+{
+    $categories = get_the_category($post_id);
+
+    return $categories ? $categories[0] : null;
+}
+
+/**
+ * Category label as a link.
+ */
+function elvinci_category_badge(int $post_id, string $extra = ''): void
+{
+    $category = elvinci_primary_category($post_id);
+    if (!$category) {
+        return;
+    }
+    printf(
+        '<a class="badge" href="%s">%s%s</a>',
+        esc_url(get_category_link($category)),
+        esc_html($category->name),
+        $extra ? ' · ' . esc_html($extra) : ''
+    );
+}
+
+/**
+ * "By Author · Date · N min read" line.
+ */
+function elvinci_post_meta(int $post_id, bool $compact = false): void
+{
+    $post = get_post($post_id);
+    if (!$post) {
+        return;
+    }
+    $minutes = elvinci_reading_time($post_id);
+    $parts = [
+        /* translators: %s: author name */
+        sprintf(__('By %s', 'elvinci'), get_the_author_meta('display_name', (int) $post->post_author)),
+        get_the_date('', $post),
+        /* translators: %d: minutes */
+        sprintf(_n('%d min read', '%d min read', $minutes, 'elvinci'), $minutes),
+    ];
+    if ($compact) {
+        array_shift($parts);
+    }
+    echo '<p class="meta"><span>' . implode('</span><span>', array_map('esc_html', $parts)) . '</span></p>';
+}
+
+/**
+ * Short excerpt for cards.
+ */
+function elvinci_card_excerpt(int $post_id, int $words = 22): string
+{
+    $post = get_post($post_id);
+    $text = $post && $post->post_excerpt ? $post->post_excerpt : (string) get_post_field('post_content', $post_id);
+
+    return wp_trim_words(wp_strip_all_tags(strip_shortcodes($text)), $words, '…');
+}

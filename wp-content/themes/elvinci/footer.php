@@ -1,10 +1,6 @@
 <?php
 /**
- * The template for displaying the footer
- *
- * Contains footer section and the closing of the .main__inner div and all content after.
- *
- * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ * Site footer.
  *
  * @package elvinci
  */
@@ -12,72 +8,56 @@
 $footer_excerpt = get_field('footer_excerpt', 'option');
 $socials_title = get_field('socials_title', 'option');
 $socials = get_field('socials', 'option');
+$footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false, 'orderby' => 'name']);
 ?>
-
-
-</main>
-<footer class="footer">
-    <div class="container">
-        <?php if (!empty($footer_excerpt)) : ?>
-            <div class="footer__info"><?php echo esc_html($footer_excerpt); ?></div>
-        <?php endif; ?>
-        <ul class="footer__categories">
-            <?php
-            $args = array(
-                'taxonomy' => 'category',
-                'orderby' => 'name',
-                'order' => 'ASC',
-                'hide_empty' => false,
-            );
-            $the_query = new WP_Term_Query($args);
-            foreach ($the_query->get_terms() as $term) {
-                ?>
-                <a href="<?php echo esc_url(get_term_link($term)); ?>" class="footer__categories__item">
-                    <?php echo esc_html($term->name); ?>
+    </main>
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__about">
+                <a class="brand brand--footer" href="<?php echo esc_url(home_url('/')); ?>">
+                    <span class="brand__name"><?php bloginfo('name'); ?></span>
                 </a>
-                <?php
-            }
-            ?>
-        </ul>
-        <ul class="footer__tags">
-            <?php
-            $args = array(
-                'taxonomy' => 'post_tag',
-                'orderby' => 'name',
-                'order' => 'ASC',
-                'hide_empty' => false,
-            );
-            $the_query = new WP_Term_Query($args);
-            foreach ($the_query->get_terms() as $term) {
-                ?>
-                <a href="<?php echo esc_url(get_term_link($term)); ?>" class="footer__tags__item">
-                    <?php echo esc_html($term->name); ?>
-                </a>
-                <?php
-            }
-            ?>
-        </ul>
-    <?php if (!empty($socials)) : ?>
-        <div class="social">
-            <h4 class="social__title"><?php echo esc_html($socials_title ?: __('Follow us:', 'elvinci')); ?></h4>
-            <div class="social__items">
-                <?php foreach ($socials as $social) : ?>
-                    <?php
-                    $link = $social['link'] ?? [];
-                    $target = !empty($link['target']) ? $link['target'] : '_self';
-                    ?>
-                    <a href="<?php echo esc_url($link['url'] ?? ''); ?>" class="social__item"
-                       target="<?php echo esc_attr($target); ?>"
-                       <?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
-                       aria-label="<?php echo esc_attr($link['title'] ?? __('Social link', 'elvinci')); ?>">
-                        <?php echo elvinci_attachment_svg($social['icon'] ?? []); // Sanitized SVG markup. ?>
-                    </a>
-                <?php endforeach; ?>
+                <p class="footer__text"><?php echo esc_html($footer_excerpt ?: get_bloginfo('description')); ?></p>
             </div>
+            <?php if (!is_wp_error($footer_categories) && $footer_categories) : ?>
+                <div>
+                    <h2 class="footer__heading"><?php esc_html_e('Categories', 'elvinci'); ?></h2>
+                    <ul class="footer__links">
+                        <?php foreach ($footer_categories as $term) : ?>
+                            <li><a href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo esc_html($term->name); ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+            <?php if (has_nav_menu('footer-menu')) : ?>
+                <div>
+                    <h2 class="footer__heading"><?php esc_html_e('Pages', 'elvinci'); ?></h2>
+                    <?php wp_nav_menu(['theme_location' => 'footer-menu', 'container' => false, 'menu_class' => 'footer__links', 'depth' => 1]); ?>
+                </div>
+            <?php endif; ?>
+            <?php if (!empty($socials)) : ?>
+                <div>
+                    <h2 class="footer__heading"><?php echo esc_html($socials_title ?: __('Follow us', 'elvinci')); ?></h2>
+                    <div class="social">
+                        <?php foreach ($socials as $social) :
+                            $link = $social['link'] ?? [];
+                            $target = !empty($link['target']) ? $link['target'] : '_self'; ?>
+                            <a href="<?php echo esc_url($link['url'] ?? ''); ?>" class="social__item"
+                               target="<?php echo esc_attr($target); ?>"
+                               <?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
+                               aria-label="<?php echo esc_attr($link['title'] ?? __('Social link', 'elvinci')); ?>">
+                                <?php echo elvinci_attachment_svg($social['icon'] ?? []); // Sanitized SVG markup. ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
-    <?php endif; ?>
-    </div>
-</footer>
+        <div class="container footer__bottom">
+            <p>© <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?></p>
+            <p><?php esc_html_e('Built on WordPress with the Elvinci theme.', 'elvinci'); ?></p>
+        </div>
+    </footer>
 </div>
 <?php wp_footer(); ?>
 </body>
