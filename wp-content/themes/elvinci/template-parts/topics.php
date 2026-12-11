@@ -29,7 +29,7 @@ if (is_wp_error($topic_categories) || (!$topic_categories && !$topic_tags)) {
         <?php if (!is_wp_error($topic_tags) && $topic_tags) : ?>
             <ul class="tags">
                 <?php foreach ($topic_tags as $term) : ?>
-                    <li><a class="tag" href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo esc_html(ltrim($term->name, '#')); ?></a></li>
+                    <li><a class="tag-pill" href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo esc_html(ltrim($term->name, '#')); ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
