@@ -80,3 +80,38 @@
   text-transform: uppercase;
   color: $ink;
 }
+
+.author-box {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid $line;
+
+  &__initials {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $cobalt;
+    color: $white;
+    font-family: $display-font;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__name {
+    margin: 4px 0;
+    font-family: $display-font;
+    font-weight: 700;
+  }
+
+  &__bio {
+    margin: 0;
+    color: $muted;
+  }
+}

@@ -74,4 +74,11 @@ A magazine look: off-white page, bold uppercase Spartan headlines, cobalt catego
 - **Security:** `setup.sh` gives the seeded `admin` account a random password when you pick another admin name; the proxy headers in `docker-compose.yml` are meant for a reverse proxy on the same host (keep `WP_PORT` bound to `127.0.0.1` on a server).
 - **Cleanup:** removed unused fonts (Poppins, `.ttf` files), images, helper functions and the theme's own `.env.example`; reading time counts words in any language. Theme version 2.0.0.
 
+### Finishing pass (December 2026)
+
+- **Content:** the seven demo articles are longer (about 220 to 370 words each) with headings, lists and quotes, and dated September to December 2026 so the blog does not look abandoned.
+- **Images:** three more Nano Banana 3 photos (lake, writing desk, reading room), so every post has its own picture; all images have alt text.
+- **Author box:** single posts end with a short author card (initials, name, bio) for the fictional author Mira Holm.
+- **Cleanup:** the old logo, favicon and social icon files were removed from the seed uploads; the theme favicon is used instead.
+
 Tested in Docker (WordPress 6.9, PHP 8.3, `display_errors` on): home, search and 404 pages render with no PHP notices. ACF blocks were not render-tested because ACF Pro needs a license key.
