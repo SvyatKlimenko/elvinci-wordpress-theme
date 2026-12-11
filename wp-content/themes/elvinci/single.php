@@ -35,6 +35,18 @@ while (have_posts()) :
                 </ul>
             </footer>
         <?php endif; ?>
+        <?php $bio = get_the_author_meta('description'); ?>
+        <?php if ($bio) : ?>
+            <aside class="author-box container container--narrow" aria-label="<?php esc_attr_e('About the author', 'elvinci'); ?>">
+                <span class="author-box__initials" aria-hidden="true"><?php
+                    echo esc_html(mb_substr(get_the_author_meta('first_name') ?: get_the_author(), 0, 1) . mb_substr((string) get_the_author_meta('last_name'), 0, 1));
+                ?></span>
+                <div>
+                    <p class="author-box__name"><?php the_author(); ?></p>
+                    <p class="author-box__bio"><?php echo esc_html($bio); ?></p>
+                </div>
+            </aside>
+        <?php endif; ?>
     </article>
 
     <?php
