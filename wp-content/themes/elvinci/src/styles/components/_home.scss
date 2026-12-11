@@ -244,10 +244,23 @@
       color: rgba($white, 0.6);
     }
 
+    @media (max-width: $breakpoint-xs) {
+      gap: 8px;
+
+      div {
+        padding: 16px 12px;
+      }
+
+      dt {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+    }
+
     dd {
       margin: 8px 0 0;
       font-family: $display-font;
-      font-size: 40px;
+      font-size: clamp(26px, 7vw, 40px);
       font-weight: 700;
       line-height: 1;
       color: $white;

@@ -34,8 +34,15 @@ fi
 
 wp core update-db --quiet
 wp theme activate elvinci --quiet
+# The admin e-mail must be unique in WordPress: if another account (for example the seeded
+# "admin", ID 1) already uses it, that account gets a placeholder address first.
+email_owner="$(wp user get "$WP_ADMIN_EMAIL" --field=user_login 2>/dev/null || true)"
+if [ -n "$email_owner" ] && [ "$email_owner" != "$WP_ADMIN_USER" ]; then
+  echo "E-mail $WP_ADMIN_EMAIL belongs to '$email_owner': moving that account to ${email_owner}@example.invalid"
+  wp user update "$email_owner" --user_email="${email_owner}@example.invalid" --skip-email --quiet
+fi
 if wp user get "$WP_ADMIN_USER" --field=ID >/dev/null 2>&1; then
-  wp user update "$WP_ADMIN_USER" --user_pass="$WP_ADMIN_PASSWORD" --user_email="$WP_ADMIN_EMAIL" --quiet
+  wp user update "$WP_ADMIN_USER" --user_pass="$WP_ADMIN_PASSWORD" --user_email="$WP_ADMIN_EMAIL" --skip-email --quiet
 else
   wp user create "$WP_ADMIN_USER" "$WP_ADMIN_EMAIL" --role=administrator --user_pass="$WP_ADMIN_PASSWORD" --quiet
 fi

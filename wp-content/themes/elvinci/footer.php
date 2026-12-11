@@ -8,6 +8,14 @@
 $footer_excerpt = elvinci_field('footer_excerpt', 'option');
 $socials_title = elvinci_field('socials_title', 'option');
 $socials = elvinci_field('socials', 'option');
+if (empty($socials)) {
+    // Without ACF Pro the footer still shows the demo's social links.
+    $socials = [
+        ['link' => ['title' => 'Twitter', 'url' => 'https://twitter.com/', 'target' => '_blank']],
+        ['link' => ['title' => 'Instagram', 'url' => 'https://www.instagram.com/', 'target' => '_blank']],
+        ['link' => ['title' => 'Facebook', 'url' => 'https://www.facebook.com/', 'target' => '_blank']],
+    ];
+}
 $footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false, 'orderby' => 'name']);
 ?>
     </main>
@@ -58,16 +66,24 @@ $footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false,
                                target="<?php echo esc_attr($target); ?>"
                                <?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
                                aria-label="<?php echo esc_attr($link['title'] ?? __('Social link', 'elvinci')); ?>">
-                                <?php echo elvinci_attachment_svg($social['icon'] ?? []); // Sanitized SVG markup. ?>
+                                <?php
+                                $icon = elvinci_social_icon((string) ($link['url'] ?? ''), (string) ($link['title'] ?? ''));
+                                if ('' === $icon && is_array($social['icon'] ?? null)) {
+                                    $icon = elvinci_attachment_svg($social['icon']);
+                                }
+                                echo $icon ?: esc_html(mb_substr((string) ($link['title'] ?? '?'), 0, 1)); // Static or sanitized SVG markup.
+                                ?>
                             </a>
                         <?php endforeach; ?>
                     </div>
                 </div>
             <?php endif; ?>
         </div>
-        <div class="container footer__bottom">
-            <p>© <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?></p>
-            <p><?php esc_html_e('Built on WordPress with the Elvinci theme.', 'elvinci'); ?></p>
+        <div class="container">
+            <div class="footer__bottom">
+                <p>© <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?></p>
+                <p><?php esc_html_e('Built on WordPress with the Elvinci theme.', 'elvinci'); ?></p>
+            </div>
         </div>
     </footer>
 </div>
