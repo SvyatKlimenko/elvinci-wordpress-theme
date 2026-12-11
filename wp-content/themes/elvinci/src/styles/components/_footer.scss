@@ -6,7 +6,7 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: 2fr repeat(3, 1fr);
+    grid-template-columns: 1.6fr 1fr 1.6fr 1fr;
     gap: 40px;
 
     @media (max-width: $breakpoint-md) {
@@ -23,6 +23,27 @@
     margin-top: 12px;
     font-size: 15px;
     color: $muted;
+  }
+
+  &__rss {
+    display: inline-flex;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $cobalt;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      margin: 6px 8px 0 0;
+      border-radius: 50%;
+      background: #f08a24;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   &__heading {
@@ -43,6 +64,12 @@
 
     a:hover {
       color: $cobalt;
+    }
+
+    &--small {
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.35;
     }
   }
 

@@ -11,6 +11,7 @@ while (have_posts()) :
     the_post();
     $post_id = get_the_ID();
     ?>
+    <div class="progress js-progress" aria-hidden="true"><span></span></div>
     <article <?php post_class('article'); ?>>
         <header class="article__head container container--narrow">
             <?php elvinci_category_badge($post_id); ?>
@@ -46,6 +47,25 @@ while (have_posts()) :
                     <p class="author-box__bio"><?php echo esc_html($bio); ?></p>
                 </div>
             </aside>
+        <?php endif; ?>
+        <?php
+        $prev_post = get_previous_post();
+        $next_post = get_next_post();
+        if ($prev_post || $next_post) : ?>
+            <nav class="post-nav container container--narrow" aria-label="<?php esc_attr_e('More posts', 'elvinci'); ?>">
+                <?php if ($prev_post) : ?>
+                    <a class="post-nav__prev" href="<?php echo esc_url(get_permalink($prev_post)); ?>" rel="prev">
+                        <span class="post-nav__label"><?php esc_html_e('← Previous', 'elvinci'); ?></span>
+                        <?php echo esc_html(get_the_title($prev_post)); ?>
+                    </a>
+                <?php endif; ?>
+                <?php if ($next_post) : ?>
+                    <a class="post-nav__next" href="<?php echo esc_url(get_permalink($next_post)); ?>" rel="next">
+                        <span class="post-nav__label"><?php esc_html_e('Next →', 'elvinci'); ?></span>
+                        <?php echo esc_html(get_the_title($next_post)); ?>
+                    </a>
+                <?php endif; ?>
+            </nav>
         <?php endif; ?>
     </article>
 

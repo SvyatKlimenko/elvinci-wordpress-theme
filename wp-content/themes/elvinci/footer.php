@@ -18,6 +18,7 @@ $footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false,
                     <span class="brand__name"><?php bloginfo('name'); ?></span>
                 </a>
                 <p class="footer__text"><?php echo esc_html($footer_excerpt ?: get_bloginfo('description')); ?></p>
+                <a class="footer__rss" href="<?php echo esc_url(get_feed_link()); ?>"><?php esc_html_e('RSS feed', 'elvinci'); ?></a>
             </div>
             <?php if (!is_wp_error($footer_categories) && $footer_categories) : ?>
                 <div>
@@ -25,6 +26,17 @@ $footer_categories = get_terms(['taxonomy' => 'category', 'hide_empty' => false,
                     <ul class="footer__links">
                         <?php foreach ($footer_categories as $term) : ?>
                             <li><a href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo esc_html($term->name); ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+            <?php $footer_recent = get_posts(['numberposts' => 3, 'fields' => 'ids']); ?>
+            <?php if ($footer_recent) : ?>
+                <div>
+                    <h2 class="footer__heading"><?php esc_html_e('Recent', 'elvinci'); ?></h2>
+                    <ul class="footer__links footer__links--small">
+                        <?php foreach ($footer_recent as $recent_id) : ?>
+                            <li><a href="<?php echo esc_url(get_permalink($recent_id)); ?>"><?php echo esc_html(get_the_title($recent_id)); ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
