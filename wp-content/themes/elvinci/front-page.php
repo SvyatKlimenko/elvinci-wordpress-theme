@@ -4,7 +4,7 @@
  *
  * With ACF Pro active, the page content (ACF slider and posts grid blocks) is shown.
  * Without it, the same magazine layout is built from the latest posts, so the theme
- * works out of the box.
+ * works out of the box. The editor's pick, topic columns and journal band follow in both cases.
  *
  * @package elvinci
  */
@@ -20,6 +20,7 @@ if ($use_blocks) : ?>
             the_content();
         endwhile; ?>
     </div>
+    <?php get_template_part('template-parts/home-sections'); ?>
 <?php else : ?>
     <h1 class="screen-reader-text"><?php bloginfo('name'); ?></h1>
     <?php
@@ -57,7 +58,7 @@ if ($use_blocks) : ?>
             </a>
         </div>
     </section>
-    <?php get_template_part('template-parts/topics'); ?>
+    <?php get_template_part('template-parts/home-sections', null, ['exclude' => $featured]); ?>
 <?php endif;
 
 get_footer();

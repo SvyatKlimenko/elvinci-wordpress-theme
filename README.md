@@ -44,6 +44,12 @@ seed/uploads/             demo images
 wp-content/themes/elvinci theme source
 ```
 
+## Design and admin pass (December 2026)
+
+- **Home page** gets three more sections after the latest posts: an editor's pick (the newest sticky post, otherwise the longest recent story not already in the hero), one column per topic with a lead story and two more, and an "About the journal" band with live counts and an RSS link. They are built from native WordPress data, so they appear with or without ACF Pro.
+- **Posts**: a reading progress bar, previous / next links, cards and sections that fade in once on scroll (off with reduced motion). The 404 page lists recent stories. The footer has an RSS link and the three newest posts.
+- **wp-admin**: an "Editorial desk" dashboard widget (published, drafts, scheduled, words live, stories per topic, latest posts with covers, posts missing a cover, excerpt or tags), the welcome panel, news feed, Quick Draft and empty Site Health box removed, cover and reading-time columns in the posts list, a login screen in the journal's colours and a custom admin footer. All in `inc/admin.php`.
+
 ## Redesign (December 2026)
 
 A magazine look: off-white page, bold uppercase Spartan headlines, cobalt category labels.

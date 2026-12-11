@@ -15,6 +15,19 @@ get_header();
             <?php get_search_form(); ?>
             <a class="button" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Back to the home page', 'elvinci'); ?></a>
         </div>
+        <?php $recent = get_posts(['numberposts' => 3, 'fields' => 'ids']); ?>
+        <?php if ($recent) : ?>
+            <div class="container not-found__more">
+                <div class="section-title">
+                    <h2><?php esc_html_e('Recent stories', 'elvinci'); ?></h2>
+                </div>
+                <div class="cards">
+                    <?php foreach ($recent as $recent_id) {
+                        get_template_part('template-parts/post-card', null, ['post_id' => $recent_id]);
+                    } ?>
+                </div>
+            </div>
+        <?php endif; ?>
     </section>
 <?php
 get_footer();

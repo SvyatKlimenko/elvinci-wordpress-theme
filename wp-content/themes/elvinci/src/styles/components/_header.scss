@@ -39,7 +39,9 @@
   }
 
   &__tagline {
-    max-width: 140px;
+    max-width: 210px;
+    padding-left: 12px;
+    border-left: 1px solid $line;
     font-size: 11px;
     line-height: 1.25;
     letter-spacing: 0.06em;

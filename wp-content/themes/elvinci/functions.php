@@ -115,6 +115,11 @@ require get_template_directory() . '/inc/helpers.php';
  */
 require get_template_directory() . '/inc/menus.php';
 
+/**
+ * Admin polish: dashboard widget, posts list columns, login screen.
+ */
+require get_template_directory() . '/inc/admin.php';
+
 
 
 /**
