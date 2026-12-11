@@ -180,7 +180,7 @@ ul {
   }
 }
 
-.search {
+.search-box {
   position: relative;
   display: flex;
   align-items: center;
@@ -203,10 +203,15 @@ ul {
     font-size: 14px;
     color: $ink;
 
-    &:focus {
+    &::-webkit-search-cancel-button {
+      cursor: pointer;
+    }
+
+    &:focus,
+    &:focus-visible {
       outline: none;
       border-color: $cobalt;
-      box-shadow: 0 0 0 3px rgba($cobalt, 0.15);
+      box-shadow: none;
     }
   }
 }
