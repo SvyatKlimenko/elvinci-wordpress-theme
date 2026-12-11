@@ -68,6 +68,7 @@
     font-size: 15px;
     font-weight: 600;
     padding: 6px 0;
+    white-space: nowrap;
 
     &::after {
       content: '';
@@ -125,6 +126,25 @@
 
   span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+// Small laptops: the tagline goes first, so the menu and search stay on one line.
+@media (max-width: $breakpoint-l) {
+  .header__inner {
+    gap: 24px;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .nav__list {
+    gap: 20px;
+  }
+
+  .nav .search__input {
+    width: 180px;
   }
 }
 

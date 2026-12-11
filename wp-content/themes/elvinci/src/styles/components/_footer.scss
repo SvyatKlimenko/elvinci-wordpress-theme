@@ -99,6 +99,9 @@
     height: 40px;
     border: 1.5px solid $ink;
     border-radius: 50%;
+    color: $ink;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
     svg,
     img {
@@ -109,10 +112,11 @@
     &:hover {
       background: $ink;
       color: $white;
+    }
 
-      svg {
-        fill: currentcolor;
-      }
+    &:focus-visible {
+      outline: 2px solid $ink;
+      outline-offset: 3px;
     }
   }
 }
